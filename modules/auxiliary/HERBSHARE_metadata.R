@@ -52,7 +52,7 @@ IHerbSpec_metadata[IHerbSpec_metadata == ""] <- NA
 fwrite(IHerbSpec_metadata, "data/01-spectra/IHerbSpec_metadata.csv")
 
 # Total
-# - 10751
+# - 12976
 
 #-------------------------------------------------------------------------------
 #'@GBIF-records-search
@@ -332,6 +332,12 @@ gbif_file <- get_coords(gbif_file, herbaria_location)
 # Order
 setcolorder(gbif_file, c("rowID", setdiff(names(gbif_file), "rowID")))
 gbif_file <- gbif_file[order(rowID)]
+
+#Nestiosa
+gbif_file[catalogNumber == 'barcode-01176923']$decimalLatitude <- -15.9672
+gbif_file[catalogNumber == 'barcode-01176923']$decimalLongitude <- -5.7121
+gbif_file[catalogNumber == 'barcode-01176923']$latitude <- -15.9672
+gbif_file[catalogNumber == 'barcode-01176923']$longitude <- -5.7121
 
 # Export file
 fwrite(gbif_file, "data/02-organized/HERBSHARE_metadata_locations.csv")
