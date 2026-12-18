@@ -143,16 +143,17 @@ download_server <- function(id, applied_data, spectra_compiled, citation, on_sho
 
     # Build CITEME.txt content
     # md          — full selection (all rows, for citation matching)
+    # free_md     — non-embargoed rows (for occurrence dataset citations)
     # citation_df — citation lookup table
     # has_embargo — TRUE if any row in the selection is embargoed
-    build_citeme <- function(md, citation_df, has_embargo) {
+    build_citeme <- function(md, free_md, citation_df, has_embargo) {
       herbsphere <- paste(
-        "Guzman J.A., White D. and Cavender-Bares J. 2026. HERBSHARE: Herbaria Spectral Hub for Advancing Research and Exploration. Version 0.1-beta. Zenodo. DOI: https://doi.org/10.5281/zenodo.20278894",
+        "Guzmán J.A., White D. and Cavender-Bares J. 2026. HerbSHARE: Herbaria Spectral Hub for Advancing Research and Exploration. Version 0.1-beta. Zenodo. DOI: https://doi.org/10.5281/zenodo.20278894",
         sep = "\n"
       )
 
       lines <- c(
-        "HERBSHARE - Data Citation File",
+        "HerbSHARE - Data Citation File",
         "================================",
         paste0("Generated: ", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
         "",
@@ -208,16 +209,18 @@ download_server <- function(id, applied_data, spectra_compiled, citation, on_sho
               lines <- c(lines, paste0(i, ". ", spectral_cites[i]), "")
             }
           }
+        }
+      }
 
-          # Unique occurrence data citations
-          occurrence_cites <- unique(matched$Occurrence_citation[
-            !is.na(matched$Occurrence_citation) & nzchar(matched$Occurrence_citation)
-          ])
-          if(length(occurrence_cites) > 0) {
-            lines <- c(lines, "OCCURRENCE DATA (GBIF)", "----------------------", "")
-            for (i in seq_along(occurrence_cites)) {
-              lines <- c(lines, paste0(i, ". ", occurrence_cites[i]), "")
-            }
+      # Unique occurrence dataset citations (GBIF) of the non-embargoed specimens
+      if("datasetCitation" %in% names(free_md)) {
+        occurrence_cites <- unique(free_md$datasetCitation[
+          !is.na(free_md$datasetCitation) & nzchar(free_md$datasetCitation)
+        ])
+        if(length(occurrence_cites) > 0) {
+          lines <- c(lines, "OCCURRENCE DATA (GBIF)", "----------------------", "")
+          for (i in seq_along(occurrence_cites)) {
+            lines <- c(lines, paste0(i, ". ", occurrence_cites[i]), "")
           }
         }
       }
@@ -236,7 +239,7 @@ download_server <- function(id, applied_data, spectra_compiled, citation, on_sho
     # ── ZIP handler ────────────────────────────────────────────────────────────
     output$download_zip <- downloadHandler(
       filename = function() {
-        paste0("HERBSHARE_data-selection_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".zip")
+        paste0("HerbSHARE_data-selection_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".zip")
       },
       
       content = function(file) {
@@ -252,7 +255,7 @@ download_server <- function(id, applied_data, spectra_compiled, citation, on_sho
         # useBytes = TRUE writes raw bytes without encoding conversion, which
         # avoids the "invalid char string in output conversion" warning on
         # Windows when citation strings contain UTF-8 curly quotes.
-        cat(build_citeme(md, citation, has_embargo),
+        cat(build_citeme(md, free_md, citation, has_embargo),
             file = file.path(tmpdir, "CITEME.txt"),
             useBytes = TRUE)
 

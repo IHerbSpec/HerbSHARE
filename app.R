@@ -1,7 +1,7 @@
 ################################################################################
 #               ___________________________________________________            #
-#                                    HERBSHARE                                 #
-#    HERBSHARE: Herbarium Spectral Hub for Advancing Research and Exploration  #
+#                                    HerbSHARE                                 #
+#    HerbSHARE: Herbarium Spectral Hub for Advancing Research and Exploration  #
 #                  A Shiny Application for the exploration of spectroscopy     #
 #            data from herbarium specimens and prediction of leaf traits       #
 #                             Author: J. Antonio Guzmán Q.                     #
@@ -81,10 +81,20 @@ source("modules/about_panel.R")
 ################################################################################
 # Load initial data
 
-metadata_and_gbif <- data.table::fread("data/02-organized/HERBSHARE_metadata_locations.csv")
+# fread does not unescape quotes ("" stays ""): collapse repeated quotes
+fix_quotes <- function(dt) {
+  for(col in names(dt)) {
+    if(is.character(dt[[col]])) {
+      data.table::set(dt, j = col, value = gsub('"{2,}', '"', dt[[col]]))
+    }
+  }
+  dt
+}
+
+metadata_and_gbif <- fix_quotes(data.table::fread("data/02-organized/HERBSHARE_metadata_locations.csv"))
 metadata_and_gbif <- metadata_and_gbif[decimalLatitude != 0 & decimalLongitude != 0,]
 spectra_compiled <- data.table::fread("data/02-organized/spectra_compiled.csv", header = TRUE)
-citation <- data.table::fread("data/02-organized/citation.csv", header = TRUE, encoding = "UTF-8")
+citation <- fix_quotes(data.table::fread("data/02-organized/citation.csv", header = TRUE, encoding = "UTF-8"))
 
 ################################################################################
 # App
@@ -111,7 +121,7 @@ primary_color <- theme_colors["primary"]
 ui <- page_navbar(
 
   theme = app_theme,
-  title = tags$span("HERBSHARE"),
+  title = tags$span("HerbSHARE"),
 
   # Custom CSS for button colors
   header = tags$head(

@@ -6,7 +6,7 @@ about_panel_ui <- function(id) {
   fluidRow(
     column(width = 8, offset = 2,
            br(),
-           HTML("<h1 align='center' style='color:#ffffff; font-weight:bold;'>About HERBSHARE</h1>"),
+           HTML("<h1 align='center' style='color:#ffffff; font-weight:bold;'>About HerbSHARE</h1>"),
            br(),
            
            wellPanel(
@@ -14,7 +14,7 @@ about_panel_ui <- function(id) {
              
              # Version and Links
              HTML("<p align='center' style='font-size: 16px; color: white;'>
-              <strong>HERBSHARE Version 0.1 (Beta)</strong> |
+              <strong>HerbSHARE Version 0.2 (Beta)</strong> |
               <img src='github.png' width='20px' height='auto' style='vertical-align: middle;'>
               <a target='_blank' rel='noopener noreferrer' href='https://github.com/ASCEND-BII/SpecTraits' style='color: #c0c0c0; text-decoration: none;'>GitHub</a>
              </p>"),
@@ -25,14 +25,14 @@ about_panel_ui <- function(id) {
              HTML("<p style='text-align: justify; color: white;'>
               The digitization of specimen data—the conversion of physical samples into accessible 
               digital content—combined with data science workflows is driving the discovery and 
-              use of herbarium collections at an unprecedented scale. <strong>HERBSHARE</strong>—HERBarium 
+              use of herbarium collections at an unprecedented scale. <strong>HerbSHARE</strong>—HERBarium 
               Spectral Hub for Advancing Research and Exploration—is a platform designed to support the next generation
               of specimen digitization through the exploration and use of reflectance 
               spectroscopy data from herbarium specimens.
               </p>"),
              HTML("<p style='text-align: justify; color: white;'>
               Our motivation is to make spectral data from herbarium specimens more accessible, 
-              usable, and impactful. Through <strong>HERBSHARE</strong>, we aim to facilitate discovery,
+              usable, and impactful. Through <strong>HerbSHARE</strong>, we aim to facilitate discovery,
               accelerate research, and unlock the hidden potential of these vast plant collections—transforming 
               them into dynamic laboratories that can inform our understanding of biodiversity, 
               environmental change, and the future of plant science.
@@ -42,12 +42,12 @@ about_panel_ui <- function(id) {
              # Citation Section
              HTML("<h5 style='color: #c0c0c0; border-bottom: 1px solid #c0c0c0; padding-bottom: 5px; font-weight: bold;'>Citation</h5>"),
              HTML("<p style='text-align: justify; color: white;'>
-              If you use <strong>HERBSHARE</strong> in your research, please cite:
+              If you use <strong>HerbSHARE</strong> in your research, please cite:
               </p>"),
              HTML("<div style='background-color: #1f3632; padding: 15px; border-left: 4px solid #c0c0c0; margin: 10px 0; position: relative; border-radius: 5px;'>
-              <pre id='citation-text' style='margin: 0; font-family: monospace; padding-right: 50px; font-size: 12px; white-space: pre-wrap; overflow-x: auto; color: white;'>@software{HERBSHARE,
+              <pre id='citation-text' style='margin: 0; font-family: monospace; padding-right: 50px; font-size: 12px; white-space: pre-wrap; overflow-x: auto; color: white;'>@software{HerbSHARE,
   author = {Guzmán J.A., White D.M., and Cavender-Bares J.},
-  title = {HERBSHARE: Herbaria Spectral Hub for Advancing Research and Exploration},
+  title = {HerbSHARE: Herbaria Spectral Hub for Advancing Research and Exploration},
   year = {2026},
   publisher = {Zenodo},
   version = {v0.1-beta},
@@ -97,7 +97,7 @@ about_panel_ui <- function(id) {
              # Funding Section
              HTML("<h5 style='color: #c0c0c0; border-bottom: 1px solid #c0c0c0; padding-bottom: 5px; font-weight: bold;'>Funding</h5>"),
              HTML("<p style='text-align: justify; color: white;'>
-              The development of <strong>HERBSHARE</strong> is supported by:
+              The development of <strong>HerbSHARE</strong> is supported by:
               </p>"),
              HTML("<div style='text-align: center; margin: 20px 0;'>
                 <img src='HUH_white.png' height='130px' style='display: inline-block;'>
@@ -115,14 +115,14 @@ about_panel_ui <- function(id) {
              # Licence Section
              HTML("<h5 style='color: #c0c0c0; border-bottom: 1px solid #c0c0c0; padding-bottom: 5px; font-weight: bold;'>Licence</h5>"),
              HTML("<p style='text-align: justify; color: white;'>
-              HERBSHARE is released under the <a href='https://opensource.org/licenses/MIT' target='_blank' style='color: #c0c0c0;'>MIT License</a>.
+              HerbSHARE is released under the <a href='https://opensource.org/licenses/MIT' target='_blank' style='color: #c0c0c0;'>MIT License</a>.
               </p>"),
              br(),
              
              # Contribute Section
              HTML("<h5 style='color: #c0c0c0; border-bottom: 1px solid #c0c0c0; padding-bottom: 5px; font-weight: bold;'>Contribute</h5>"),
              HTML("<p style='text-align: justify; color: white;'>
-                  <strong>HERBSHARE</strong> is a community-driven platform that grows through open-science and collaboration. 
+                  <strong>HerbSHARE</strong> is a community-driven platform that grows through open-science and collaboration. 
                   The application harvests spectral datasets from publicly available repositories, 
                   with a focus on standardized, well-documented contributions. To ensure data can be efficiently 
                   discovered, integrated, and reused, we strongly encourage contributors to follow common data 
@@ -135,22 +135,22 @@ about_panel_ui <- function(id) {
                   </p>
                   <ol style='color: white;'>
                   <li>Share your specimen spectra data by following the <a href='https://iherbspec.github.io/' target='_blank' style='color: #c0c0c0;'>IHerbSpec</a> guidelines and depositing your data in the <a href='https://dataverse.harvard.edu/dataverse/iherbspec/' target='_blank' style='color: #c0c0c0;'>IHerbSpec dataverse</a>.</li>
-                  <li>Help develop open-source tools and workflows that use HERBSHARE for research and analysis.</li>
+                  <li>Help develop open-source tools and workflows that use HerbSHARE for research and analysis.</li>
                   <li>Report problems and help us identify, debug, and resolve issues (e.g., <a href='https://github.com/IHerbSpec/HERBSHARE/issues' target='_blank' style='color: #c0c0c0; text-decoration: none;'>GitHub Issues page</a>).</li>
                   </ol>"),
 
              # Disclaimer Section
              HTML("<h5 style='color: #c0c0c0; border-bottom: 1px solid #c0c0c0; padding-bottom: 5px; font-weight: bold;'>Disclaimer</h5>"),
              HTML("<p style='text-align: justify; color: white;'>
-               All information made available on HERBSHARE, including any information, outputs, or materials generated 
-               by HERBSHARE, is provided on an “as is” and “as available” basis, in good faith, and without representations 
+               All information made available on HerbSHARE, including any information, outputs, or materials generated 
+               by HerbSHARE, is provided on an “as is” and “as available” basis, in good faith, and without representations 
                or warranties of any kind, whether express, implied, or statutory, including, without limitation, warranties of 
                accuracy, completeness, reliability, adequacy, validity, availability, merchantability, fitness for a particular 
-               purpose, or non-infringement. To the fullest extent permitted by applicable law, HERBSHARE and its affiliates, 
+               purpose, or non-infringement. To the fullest extent permitted by applicable law, HerbSHARE and its affiliates, 
                contributors, and operators disclaim any and all liability for any loss, damage, claim, cost, or expense of any 
                kind, whether direct, indirect, incidental, consequential, special, exemplary, or punitive, arising out of or 
-               in connection with your access to, use of, or reliance on HERBSHARE or any information made available on or 
-               generated by HERBSHARE. Your use of HERBSHARE and any reliance on its content, outputs, or materials is solely 
+               in connection with your access to, use of, or reliance on HerbSHARE or any information made available on or 
+               generated by HerbSHARE. Your use of HerbSHARE and any reliance on its content, outputs, or materials is solely 
                at your own risk.
               </p>"),
              br(),
@@ -170,4 +170,4 @@ about_panel_ui <- function(id) {
            )
     )
   )
-}
+}

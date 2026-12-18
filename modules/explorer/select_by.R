@@ -1,5 +1,5 @@
 ################################################################################
-### Select by (HERBSHARE)
+### Select by (HerbSHARE)
 
 # UI
 select_by_ui <- function(id) {

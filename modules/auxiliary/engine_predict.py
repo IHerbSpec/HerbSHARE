@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-Engine prediction script for HERBSHARE
+Engine prediction script for HerbSHARE
 Simplified wrapper for trait prediction from spectral data
 """
 
