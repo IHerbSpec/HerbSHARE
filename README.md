@@ -177,6 +177,6 @@ The development of **HerbSHARE** is supported/funded by:
 
 <div align="center">
 
-**Version 0.1** | **Last Updated:** 2026-05-05
+**Version 0.2** | **Last Updated:** 2026-05-05
 
 </div>
