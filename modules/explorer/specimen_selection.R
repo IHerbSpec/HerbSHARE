@@ -28,6 +28,11 @@ specimen_selection_ui <- function(id) {
                                tags$span(style = "display: inline-block; width: 26px; border-top: 2px dotted #666;"),
                                "Abaxial"
                              ),
+                             tags$span(
+                               style = "display: inline-flex; align-items: center; gap: 5px;",
+                               tags$span(style = "display: inline-block; width: 26px; border-top: 2px dashed #666;"),
+                               "Leaf surface"
+                             ),
                              tags$span(style = "color: #ccc; padding: 0 2px;", "|"),
                              tags$span(style = "font-weight: 600;", "Background:"),
                              tags$span(
@@ -116,7 +121,7 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
       meta_small <- rows %>%
         dplyr::select(filename, targetClass, backgroundClass) %>%
         dplyr::mutate(
-          ttc = factor(targetClass, levels = c("AD", "AB")),
+          ttc = factor(targetClass, levels = c("AD", "AB", "LF")),
           bg  = factor(backgroundClass, levels = c("B", "P"))
         )
       
@@ -159,7 +164,7 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
                       split = ~filename,
                       color = ~bg, colors = c("black", "grey50"),
                       linetype = ~ttc,
-                      linetypes = c("solid", "dot"),
+                      linetypes = c(AD = "solid", AB = "dot", LF = "dash"),
                       type = "scatter",
                       mode = "lines",
                       text = ~paste0("File: ", filename,
