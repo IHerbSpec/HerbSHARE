@@ -1,6 +1,10 @@
 ################################################################################
 ### Specimen selection features
 
+# Codes used in targetClass / backgroundClass (order = legend order)
+SURFACE_CODES    <- c("AD", "AB", "LF")
+BACKGROUND_CODES <- c("B", "P")
+
 # UI
 specimen_selection_ui <- function(id) {
   ns <- NS(id)
@@ -15,37 +19,7 @@ specimen_selection_ui <- function(id) {
     
     bslib::accordion_panel(title = "Spectra profile",
                            id = "spectra_profile",
-                           tags$div(
-                             style = "display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78em; color: #444; margin-bottom: 6px; align-items: center;",
-                             tags$span(style = "font-weight: 600;", "Surface:"),
-                             tags$span(
-                               style = "display: inline-flex; align-items: center; gap: 5px;",
-                               tags$span(style = "display: inline-block; width: 26px; border-top: 2px solid #666;"),
-                               "Adaxial"
-                             ),
-                             tags$span(
-                               style = "display: inline-flex; align-items: center; gap: 5px;",
-                               tags$span(style = "display: inline-block; width: 26px; border-top: 2px dotted #666;"),
-                               "Abaxial"
-                             ),
-                             tags$span(
-                               style = "display: inline-flex; align-items: center; gap: 5px;",
-                               tags$span(style = "display: inline-block; width: 26px; border-top: 2px dashed #666;"),
-                               "Leaf surface"
-                             ),
-                             tags$span(style = "color: #ccc; padding: 0 2px;", "|"),
-                             tags$span(style = "font-weight: 600;", "Background:"),
-                             tags$span(
-                               style = "display: inline-flex; align-items: center; gap: 5px;",
-                               tags$span(style = "display: inline-block; width: 26px; border-top: 2px solid #000;"),
-                               "Black"
-                             ),
-                             tags$span(
-                               style = "display: inline-flex; align-items: center; gap: 5px;",
-                               tags$span(style = "display: inline-block; width: 26px; border-top: 2px solid #7f7f7f;"),
-                               "Paper"
-                             )
-                           ),
+                           uiOutput(ns("spectra_legend")),
                            plotlyOutput(ns("spectra_plot"))
                            ),
     bslib::accordion_panel(title = "Specimen image",
@@ -112,6 +86,43 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
       )
     })
     
+    # Spectra legend: only the surfaces/backgrounds present in the selection
+    output$spectra_legend <- renderUI({
+      rows <- clicked_points()
+      req(nrow(rows) > 0)
+
+      legend_item <- function(label, border) {
+        tags$span(
+          style = "display: inline-flex; align-items: center; gap: 5px;",
+          tags$span(style = paste0("display: inline-block; width: 26px; border-top: ", border, ";")),
+          label
+        )
+      }
+      legend_group <- function(title, values, codes, labels, borders) {
+        present <- codes[codes %in% values]
+        if (length(present) == 0) return(NULL)
+        c(list(tags$span(style = "font-weight: 600;", paste0(title, ":"))),
+          unname(Map(legend_item, labels[present], borders[present])))
+      }
+
+      surface <- legend_group("Surface", rows$targetClass, SURFACE_CODES,
+                              c(AD = "Adaxial", AB = "Abaxial", LF = "Leaf surface"),
+                              c(AD = "2px solid #666", AB = "2px dotted #666", LF = "2px dashed #666"))
+      background <- legend_group("Background", rows$backgroundClass, BACKGROUND_CODES,
+                                 c(B = "Black", P = "Paper"),
+                                 c(B = "2px solid #000", P = "2px solid #7f7f7f"))
+      req(length(surface) > 0 || length(background) > 0)
+
+      separator <- if (length(surface) > 0 && length(background) > 0) {
+        list(tags$span(style = "color: #ccc; padding: 0 2px;", "|"))
+      }
+
+      tags$div(
+        style = "display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78em; color: #444; margin-bottom: 6px; align-items: center;",
+        c(surface, separator, background)
+      )
+    })
+
     # Spectra
     output$spectra_plot <- plotly::renderPlotly({
       rows <- clicked_points()
@@ -121,8 +132,8 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
       meta_small <- rows %>%
         dplyr::select(filename, targetClass, backgroundClass) %>%
         dplyr::mutate(
-          ttc = factor(targetClass, levels = c("AD", "AB", "LF")),
-          bg  = factor(backgroundClass, levels = c("B", "P"))
+          ttc = factor(targetClass, levels = SURFACE_CODES),
+          bg  = factor(backgroundClass, levels = BACKGROUND_CODES)
         )
       
       # Subset spectra and pivot to long
@@ -162,7 +173,7 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
                       x = ~wavelength,
                       y = ~reflectance,
                       split = ~filename,
-                      color = ~bg, colors = c("black", "grey50"),
+                      color = ~bg, colors = c(B = "black", P = "grey50"),
                       linetype = ~ttc,
                       linetypes = c(AD = "solid", AB = "dot", LF = "dash"),
                       type = "scatter",
