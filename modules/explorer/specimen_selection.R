@@ -75,8 +75,8 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
         recordedBy      = get_val(row$recordedBy)
       )
 
-      # Red points (no coordinates): information from the IHerbSpec metadata
-      if (row$coordinateDisplay == "herbarium") {
+      # Red points without GBIF record: information from the IHerbSpec metadata
+      if (row$coordinateDisplay == "herbarium" && is.na(gbif_id)) {
         fields <- list(
           specimenId      = get_val(row$specimenId),
           scientificName  = get_val(row$scientificName),
