@@ -3,6 +3,10 @@
 
 about_panel_ui <- function(id) {
   ns <- NS(id)
+
+  # Version and date of the last update (see update_version.R)
+  description <- read.dcf("DESCRIPTION", fields = c("Version", "Date"))
+
   fluidRow(
     column(width = 8, offset = 2,
            br(),
@@ -13,11 +17,11 @@ about_panel_ui <- function(id) {
              style = "background-color: #162623; border: 2px solid #004040; color: white;",
              
              # Version and Links
-             HTML("<p align='center' style='font-size: 16px; color: white;'>
-              <strong>HerbSHARE Version 0.2 (Beta)</strong> |
+             HTML(paste0("<p align='center' style='font-size: 16px; color: white;'>
+              <strong>HerbSHARE Version ", description[, "Version"], " (Beta)</strong> |
               <img src='github.png' width='20px' height='auto' style='vertical-align: middle;'>
               <a target='_blank' rel='noopener noreferrer' href='https://github.com/ASCEND-BII/SpecTraits' style='color: #c0c0c0; text-decoration: none;'>GitHub</a>
-             </p>"),
+             </p>")),
              br(),
              
              # Motivation Section
@@ -164,9 +168,9 @@ about_panel_ui <- function(id) {
               </p>"),
              br(),
 
-             HTML("<p align='center' style='color: #d0d0d0; font-size: 14px;'>
-              Last updated: 2026-12-19
-              </p>")
+             HTML(paste0("<p align='center' style='color: #d0d0d0; font-size: 14px;'>
+              Last updated: ", description[, "Date"], "
+              </p>"))
            )
     )
   )

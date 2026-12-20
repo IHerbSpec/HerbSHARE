@@ -1,6 +1,7 @@
-Package: HERBSHARE
+Package: HerbSHARE
 Title: Herbarium Spectral Hub for Advancing Research and Exploration
 Version: 0.3
+Date: 2026-12-19
 Authors@R: c(person(given = "J. Antonio",
                     family = "Guzmán Q.",
                     role = c("cre", "aut", "cph"),
