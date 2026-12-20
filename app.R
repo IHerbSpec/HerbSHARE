@@ -92,7 +92,17 @@ fix_quotes <- function(dt) {
 }
 
 metadata_and_gbif <- fix_quotes(data.table::fread("data/02-organized/HERBSHARE_metadata_locations.csv"))
-metadata_and_gbif <- metadata_and_gbif[decimalLatitude != 0 & decimalLongitude != 0,]
+
+# Specimens without coordinates are displayed at the institution location (red points)
+metadata_and_gbif[decimalLatitude == 0 | decimalLongitude == 0, c("decimalLatitude", "decimalLongitude") := NA]
+metadata_and_gbif[, coordinateDisplay := ifelse(is.na(decimalLatitude), "herbarium", "gbif")]
+metadata_and_gbif[, mapLatitude := ifelse(is.na(decimalLatitude), latitude, decimalLatitude)]
+metadata_and_gbif[, mapLongitude := ifelse(is.na(decimalLongitude), longitude, decimalLongitude)]
+metadata_and_gbif <- metadata_and_gbif[!is.na(mapLatitude) & !is.na(mapLongitude),]
+
+# Specimen identifier
+metadata_and_gbif[, specimenKey := paste(institutionCode, specimenId, sep = ":")]
+
 spectra_compiled <- data.table::fread("data/02-organized/spectra_compiled.csv", header = TRUE)
 citation <- fix_quotes(data.table::fread("data/02-organized/citation.csv", header = TRUE, encoding = "UTF-8"))
 

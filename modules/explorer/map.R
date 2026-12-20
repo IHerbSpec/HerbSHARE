@@ -4,7 +4,12 @@
 # UI
 map_ui <- function(id) {
   ns <- NS(id)
-  leafletOutput(ns("map"), width = "100%", height = "100%")
+  tagList(
+    # Smaller red points (70% of the default size)
+    tags$style(".awesome-marker-icon-red { width: 25px !important; height: 32px !important; margin-left: -12px !important; margin-top: -29px !important; background-size: 504px 64px !important; }",
+               ".awesome-marker-icon-red i { margin-top: 7px; font-size: 10px; }"),
+    leafletOutput(ns("map"), width = "100%", height = "100%")
+  )
 }
 
 # Server
@@ -149,11 +154,20 @@ map_server <- function(id, metadata_sf, clear_draw = NULL) {
       
       if(is.null(x) || nrow(x) == 0) return(invisible())
       
+      # One point per specimen (blue points first)
+      x <- x[order(x$coordinateDisplay), ]
+      x <- x[!duplicated(x$specimenKey), ]
+      
       proxy <- proxy %>% 
-        addMarkers(data = x,
+        addMarkers(data = x[x$coordinateDisplay == "gbif", ],
                    clusterOptions = markerClusterOptions(),
                    group = group_name,
-                   layerId = ~gbifID)
+                   layerId = ~specimenKey) %>%
+        addAwesomeMarkers(data = x[x$coordinateDisplay == "herbarium", ],
+                          icon = awesomeIcons(icon = "university", library = "fa", markerColor = "red"),
+                          clusterOptions = markerClusterOptions(),
+                          group = group_name,
+                          layerId = ~specimenKey)
       
       # Fit bounds to current data (skipped after a "Show all" reset)
       if (!is_initial && !isolate(skip_fit())) {

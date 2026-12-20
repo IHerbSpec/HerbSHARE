@@ -41,14 +41,14 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
     # Rows for the clicked specimen(s)
     clicked_points <- reactive({
       req(click_id())
-      dplyr::filter(md(), gbifID %in% click_id())
+      dplyr::filter(md(), specimenKey %in% click_id())
     })
     
     # Table
     output$specimen_table <- renderUI({
       rows <- clicked_points()
       req(nrow(rows) > 0)
-      row <- dplyr::slice(rows, 1)
+      row <- dplyr::slice(dplyr::arrange(rows, coordinateDisplay), 1)
 
       get_val <- function(x) {
         if (is.null(x) || length(x) == 0) NA_character_ else as.character(x[[1]])
@@ -74,6 +74,16 @@ specimen_selection_server <- function(id, click_id, metadata, spectra_compiled) 
         year            = get_val(row$year),
         recordedBy      = get_val(row$recordedBy)
       )
+
+      # Red points (no coordinates): information from the IHerbSpec metadata
+      if (row$coordinateDisplay == "herbarium") {
+        fields <- list(
+          specimenId      = get_val(row$specimenId),
+          scientificName  = get_val(row$scientificName),
+          herbariumCode   = get_val(row$institutionCode),
+          institutionName = get_val(row$institutionName)
+        )
+      }
 
       table_rows <- lapply(names(fields), function(nm) {
         tags$tr(tags$td(tags$strong(nm)), tags$td(fields[[nm]]))

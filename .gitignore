@@ -46,6 +46,7 @@ key.txt
 # pkgdown site
 docs/
 data/
+review/
 
 # translation temp files
 po/*~

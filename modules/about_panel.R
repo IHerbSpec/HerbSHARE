@@ -165,9 +165,9 @@ about_panel_ui <- function(id) {
              br(),
 
              HTML("<p align='center' style='color: #d0d0d0; font-size: 14px;'>
-              Last updated: 2026-05-05
+              Last updated: 2026-12-19
               </p>")
            )
     )
   )
-}
+}

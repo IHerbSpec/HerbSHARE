@@ -133,6 +133,9 @@ select_by_server <- function(id, metadata, geom_filter = NULL) {
       if(has("species") && length(input$species)) x <- x[species %in% input$species]
       if(has("institutionName") && length(input$institutionName)) x <- x[institutionName %in% input$institutionName]
       
+      # Red points (no coordinates) are only kept for the institution filter
+      if(length(c(input$countryCode, input$stateProvince, input$family, input$genus, input$species))) x <- x[coordinateDisplay == "gbif"]
+      
       # Apply spatial filter if geometry exists
       if (!is.null(geom_filter)) {
         geom <- if (shiny::is.reactive(geom_filter)) geom_filter() else geom_filter
@@ -140,6 +143,9 @@ select_by_server <- function(id, metadata, geom_filter = NULL) {
         if (!is.null(geom) && length(geom) > 0 &&
             has("decimalLongitude") && has("decimalLatitude") &&
             nrow(x) > 0) {
+          
+          # Red points have no coordinates
+          x <- x[coordinateDisplay == "gbif"]
           
           pts <- sf::st_as_sf(x, coords = c("decimalLongitude", "decimalLatitude"),
                               crs = 4326, remove = FALSE)

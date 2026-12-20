@@ -58,11 +58,11 @@ explorer_panel_ui <- function(id) {
 explorer_panel_server <- function(id, metadata, spectra_compiled, citation) {
   moduleServer(id, function(input, output, session) {
     
-    # Static sf baseline
+    # Static sf baseline (map coordinates include the institution location for red points)
     metadata_sf <- st_as_sf(metadata,
-                            coords = c("decimalLongitude", "decimalLatitude"),
+                            coords = c("mapLongitude", "mapLatitude"),
                             crs = 4326,
-                            remove = FALSE)
+                            remove = TRUE)
     
     # What the map is currently showing
     current_sf <- reactiveVal(metadata_sf)
@@ -95,17 +95,17 @@ explorer_panel_server <- function(id, metadata, spectra_compiled, citation) {
       if (is.null(sel_dt) || nrow(sel_dt) == 0) return(metadata_sf[0, ])
       
       # 1) Attribute subset: join metadata_sf to sel_dt
-      if ("gbifID" %in% names(metadata_sf) && "gbifID" %in% names(sel_dt)) {
-        sf_sub <- metadata_sf[metadata_sf$gbifID %in% sel_dt$gbifID, ]
+      if ("specimenKey" %in% names(metadata_sf) && "specimenKey" %in% names(sel_dt)) {
+        sf_sub <- metadata_sf[metadata_sf$specimenKey %in% sel_dt$specimenKey, ]
       } else {
         by_cols <- intersect(names(metadata_sf), names(sel_dt))
         if (length(by_cols) == 0) return(metadata_sf[0, ])
         sf_sub <- dplyr::semi_join(metadata_sf, sel_dt, by = by_cols)
       }
       
-      # 2) Spatial subset ONLY if a geometry exists
+      # 2) Spatial subset ONLY if a geometry exists (red points are excluded)
       if (!is.null(geom) && length(geom) > 0 && nrow(sf_sub) > 0) {
-        pts <- sf_sub
+        pts <- sf_sub[sf_sub$coordinateDisplay == "gbif", ]
         sf::st_agr(pts) <- "constant"
         idx  <- sf::st_intersects(pts, geom, sparse = TRUE)
         keep <- lengths(idx) > 0L

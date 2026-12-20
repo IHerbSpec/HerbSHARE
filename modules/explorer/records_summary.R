@@ -23,7 +23,8 @@ summary_records_server <- function(id, metadata) {
     # Small safe helpers
     n_unique_safe <- function(x, col) {
       if (!col %in% names(x)) return(0L)
-      length(unique(stats::na.omit(x[[col]])))
+      values <- x[[col]]
+      length(unique(values[!is.na(values) & values != ""]))
     }
     has_cols <- function(x, cols) all(cols %in% names(x))
     
@@ -31,12 +32,13 @@ summary_records_server <- function(id, metadata) {
       req(md())
       x <- md()
       
-      # Locations
-      sites <- if (has_cols(x, c("decimalLatitude", "decimalLongitude"))) {
-        data.table::uniqueN(x, by = c("decimalLatitude", "decimalLongitude"))
+      # Locations (red points have no coordinates)
+      x_gbif <- x[coordinateDisplay == "gbif"]
+      sites <- if (has_cols(x_gbif, c("decimalLatitude", "decimalLongitude"))) {
+        data.table::uniqueN(x_gbif, by = c("decimalLatitude", "decimalLongitude"))
       } else 0L
-      countries <- n_unique_safe(x, "countryCode")
-      continents <- n_unique_safe(x, "continent")
+      countries <- n_unique_safe(x_gbif, "countryCode")
+      continents <- n_unique_safe(x_gbif, "continent")
       
       locations_summary <- bslib::value_box(
         "FROM",
@@ -57,7 +59,7 @@ summary_records_server <- function(id, metadata) {
       
       # Totals
       measurements <- nrow(x)
-      specimens    <- n_unique_safe(x, "gbifID")
+      specimens    <- n_unique_safe(x, "specimenKey")
       species      <- n_unique_safe(x, "species")
       
       specimens_summary <- bslib::value_box("A TOTAL OF",
