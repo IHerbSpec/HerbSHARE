@@ -9,18 +9,17 @@
 
   // Track "Download Selected" in Explorer
   $(document).on('click', '#explorer-download-download_zip', function() {
-    gtag('event', 'download', {
-      event_category: 'Explorer',
-      event_label: 'Download Selected'
-    });
+    gtag('event', 'explorer_download');
   });
 
   // Track "Download predictions" in Engine
   $(document).on('click', '#engine-predictions-download_csv', function() {
-    gtag('event', 'download', {
-      event_category: 'Engine',
-      event_label: 'Download Predictions'
-    });
+    gtag('event', 'engine_download');
+  });
+
+  // Track "Predict traits" in Engine
+  $(document).on('click', '#engine-trait_selector-predict_btn', function() {
+    gtag('event', 'predict_traits');
   });
 </script>
 
